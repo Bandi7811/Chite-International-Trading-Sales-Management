@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chite International Trading Co., Ltd — Sales & Client Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --pink-900:#831843;
+  --pink-800:#9D174D;
+  --pink-700:#BE185D;
+  --pink-600:#DB2777;
+  --pink-500:#EC4899;
+  --pink-400:#F472B6;
+  --pink-300:#F9A8D4;
+  --pink-200:#FBCFE8;
+  --pink-100:#FCE7F3;
+  --pink-50:#FDF2F8;
+  --white:#FFFFFF;
+  --gray-50:#F8FAFC;
+  --gray-100:#F1F5F9;
+  --gray-200:#E2E8F0;
+  --gray-300:#CBD5E1;
+  --gray-400:#94A3B8;
+  --gray-500:#64748B;
+  --gray-600:#475569;
+  --gray-700:#334155;
+  --gray-800:#1E293B;
+  --gray-900:#0F172A;
+  --green:#059669;--green-lt:#ECFDF5;--green-md:#A7F3D0;
+  --amber:#D97706;--amber-lt:#FFFBEB;--amber-md:#FDE68A;
+  --purple:#7C3AED;--purple-lt:#F5F3FF;--purple-md:#DDD6FE;
+  --sans:'Inter',sans-serif;
+  --shadow-sm:0 1px 3px rgba(219,39,119,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow:0 4px 12px rgba(219,39,119,.1),0 2px 4px rgba(0,0,0,.05);
+  --shadow-md:0 8px 24px rgba(219,39,119,.12),0 3px 8px rgba(0,0,0,.06);
+  --shadow-lg:0 16px 40px rgba(219,39,119,.15),0 6px 12px rgba(0,0,0,.08);
+}
+html,body{height:100%;background:var(--gray-50);color:var(--gray-900);font-family:var(--sans);font-size:13px;-webkit-font-smoothing:antialiased;}
+
+/* ── TOPBAR ── */
+.topbar{
+  height:64px;
+  background:linear-gradient(135deg, var(--gray-800) 0%, var(--gray-700) 50%, var(--pink-800) 100%);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;position:sticky;top:0;z-index:200;
+  border-bottom:3px solid var(--pink-500);
+  box-shadow:0 2px 20px rgba(131,24,67,.4);
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.brand-logo{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--white);
+  display:grid;place-items:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.2);
+  border:2px solid rgba(255,255,255,.3);
+  font-weight:900;font-size:9px;color:var(--pink-700);letter-spacing:-.5px;
+  line-height:1.2;text-align:center;padding:2px;
+}
+.brand-text{color:var(--white);}
+.brand-name{font-size:17px;font-weight:900;letter-spacing:-.02em;}
+.brand-name span{color:rgba(255,255,255,.65);}
+.brand-sub{font-size:10px;color:rgba(255,255,255,.6);font-weight:500;margin-top:1px;}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.live-badge{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:var(--green);background:var(--green-lt);border:1px solid var(--green-md);padding:4px 10px;border-radius:20px;}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(5,150,105,.5);}50%{box-shadow:0 0 0 5px rgba(5,150,105,0);}}
+.user-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.2);border-radius:9px;padding:5px 12px 5px 7px;}
+.avatar{width:30px;height:30px;border-radius:7px;background:var(--pink-600);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--white);}
+.user-name{font-size:12px;font-weight:600;color:var(--white);}
+.clock-display{font-size:11px;font-weight:600;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums;}
+.credit-badge{font-size:10px;color:rgba(255,255,255,.5);margin-left:4px;white-space:nowrap;}
+
+/* ── LAYOUT ── */
+.app-wrap{display:flex;height:calc(100vh - 64px);}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:240px;flex-shrink:0;
+  background:linear-gradient(180deg, var(--gray-800) 0%, var(--gray-900) 100%);
+  display:flex;flex-direction:column;
+  overflow-y:auto;border-right:1px solid rgba(255,255,255,.06);
+}
+.sidebar::-webkit-scrollbar{width:4px;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:4px;}
+.nav-section-label{
+  padding:16px 14px 6px;
+  font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--pink-300);opacity:.8;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;cursor:pointer;
+  border-left:3px solid transparent;
+  transition:all .15s;color:rgba(255,255,255,.55);
+  font-size:12px;font-weight:500;
+}
+.nav-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9);}
+.nav-item.active{
+  background:rgba(236,72,153,.2);color:var(--pink-300);
+  border-left-color:var(--pink-400);
+}
+.nav-item svg{width:15px;height:15px;stroke:currentColor;flex-shrink:0;}
+.nav-count{margin-left:auto;font-size:10px;font-weight:700;background:rgba(236,72,153,.25);color:var(--pink-300);padding:2px 7px;border-radius:10px;}
+.nav-divider{height:1px;background:rgba(255,255,255,.06);margin:6px 0;}
+.sidebar-footer{margin-top:auto;padding:14px;font-size:9px;color:rgba(255,255,255,.25);text-align:center;border-top:1px solid rgba(255,255,255,.06);}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.page{display:none;flex:1;flex-direction:column;overflow:hidden;}
+.page.active{display:flex;}
+
+/* ── PAGE HEADER ── */
+.page-header{
+  padding:18px 24px 14px;background:var(--white);
+  border-bottom:1px solid var(--gray-200);box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.page-title{font-size:17px;font-weight:800;color:var(--gray-900);letter-spacing:-.02em;}
+.page-sub{font-size:11px;color:var(--gray-400);margin-top:2px;}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.btn-primary{
+  display:flex;align-items:center;gap:7px;
+  background:var(--pink-600);color:var(--white);border:none;
+  border-radius:8px;padding:9px 18px;font-family:var(--sans);font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .2s;box-shadow:0 2px 8px rgba(219,39,119,.35);
+}
+.btn-primary:hover{background:var(--pink-700);box-shadow:0 4px 14px rgba(219,39,119,.45);}
+.btn-secondary{
+  display:flex;align-items:center;gap:7px;
+  background:var(--white);color:var(--gray-600);border:1.5px solid var(--gray-200);
+  border-radius:8px;padding:8px 15px;font-family:var(--sans);font-size:12px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.btn-secondary:hover{border-color:var(--pink-300);color:var(--pink-600);background:var(--pink-50);}
+.btn-secondary svg,.btn-primary svg{stroke:currentColor;width:14px;height:14px;}
+.btn-dark{
+  display:flex;align-items:center;gap:7px;
+  background:var(--gray-700);color:var(--white);border:none;
+  border-radius:8px;padding:9px 18px;font-family:var(--sans);font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+.btn-dark:hover{background:var(--gray-800);}
+.btn-dark svg{stroke:currentColor;width:14px;height:14px;}
+
+/* ── PAGE BODY ── */
+.page-body{flex:1;overflow-y:auto;padding:20px 24px;}
+.page-body::-webkit-scrollbar{width:5px;}
+.page-body::-webkit-scrollbar-thumb{background:var(--gray-300);border-radius:5px;}
+
+/* ── KPI ── */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.kpi-card{
+  background:var(--white);border:1px solid var(--gray-200);border-radius:12px;
+  padding:16px 18px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);
+  transition:box-shadow .2s,transform .2s;
+}
+.kpi-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px);}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,var(--pink-500));border-radius:12px 12px 0 0;}
+.kpi-card.pink{--acc:var(--pink-500);}
+.kpi-card.gray{--acc:var(--gray-500);}
+.kpi-card.green{--acc:var(--green);}
+.kpi-card.amber{--acc:var(--amber);}
+.kpi-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;margin-bottom:10px;background:var(--pink-50);border:1px solid var(--pink-100);}
+.kpi-icon svg{stroke:var(--pink-600);width:16px;height:16px;}
+.kpi-icon.gray{background:var(--gray-100);border-color:var(--gray-200);}
+.kpi-icon.gray svg{stroke:var(--gray-600);}
+.kpi-icon.green{background:var(--green-lt);border-color:var(--green-md);}
+.kpi-icon.green svg{stroke:var(--green);}
+.kpi-icon.amber{background:var(--amber-lt);border-color:var(--amber-md);}
+.kpi-icon.amber svg{stroke:var(--amber);}
+.kpi-label{font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;}
+.kpi-value{font-size:26px;font-weight:900;color:var(--gray-900);letter-spacing:-.03em;}
+.kpi-delta{font-size:10px;color:var(--green);font-weight:600;margin-top:3px;}
+.kpi-delta.neg{color:var(--pink-600);}
+
+/* ── SECTION CARD ── */
+.section-card{
+  background:var(--white);border:1px solid var(--gray-200);border-radius:12px;
+  box-shadow:var(--shadow-sm);margin-bottom:18px;overflow:hidden;
+}
+.section-card-header{
+  padding:14px 18px;border-bottom:1px solid var(--gray-100);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.section-card-title{font-size:13px;font-weight:700;color:var(--gray-800);}
+.section-card-sub{font-size:11px;color:var(--gray-400);margin-top:1px;}
+.section-card-body{padding:16px 18px;}
+
+/* ── TWO / THREE COL ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+
+/* ── TABLE ── */
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{
+  font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gray-500);padding:10px 14px;
+  background:var(--gray-50);border-bottom:2px solid var(--gray-200);text-align:left;
+}
+.data-table td{padding:11px 14px;border-bottom:1px solid var(--gray-100);font-size:12px;color:var(--gray-700);vertical-align:middle;}
+.data-table tbody tr:hover{background:var(--pink-50);}
+.data-table tbody tr:last-child td{border-bottom:none;}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:20px;text-transform:uppercase;}
+.badge-pink{background:var(--pink-50);color:var(--pink-600);border:1px solid var(--pink-200);}
+.badge-gray{background:var(--gray-100);color:var(--gray-600);border:1px solid var(--gray-200);}
+.badge-green{background:var(--green-lt);color:var(--green);border:1px solid var(--green-md);}
+.badge-amber{background:var(--amber-lt);color:var(--amber);border:1px solid var(--amber-md);}
+.badge-dark{background:var(--gray-800);color:var(--white);border:1px solid var(--gray-700);}
+
+/* ── PROGRESS BAR ── */
+.progress-wrap{background:var(--gray-100);border-radius:6px;height:7px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--pink-500),var(--pink-400));transition:width .5s ease;}
+.progress-fill.gray{background:linear-gradient(90deg,var(--gray-600),var(--gray-400));}
+.progress-fill.green{background:linear-gradient(90deg,var(--green),#34D399);}
+.progress-fill.amber{background:linear-gradient(90deg,var(--amber),#FCD34D);}
+
+/* ── FORM ELEMENTS ── */
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);}
+.form-input,.form-select,.form-textarea{
+  background:var(--white);border:1.5px solid var(--gray-200);border-radius:8px;
+  padding:9px 13px;font-family:var(--sans);font-size:12px;color:var(--gray-800);
+  outline:none;transition:border-color .2s,box-shadow .2s;width:100%;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--pink-400);box-shadow:0 0 0 3px rgba(219,39,119,.08);}
+.form-textarea{resize:vertical;min-height:80px;}
+.form-select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 12px) center;}
+
+/* ── TABS ── */
+.tabs{display:flex;align-items:center;gap:2px;padding:4px;background:var(--gray-100);border-radius:10px;width:fit-content;}
+.tab-btn{padding:7px 16px;border-radius:7px;font-size:12px;font-weight:600;color:var(--gray-500);border:none;background:transparent;cursor:pointer;transition:all .15s;}
+.tab-btn.active{background:var(--white);color:var(--pink-600);box-shadow:var(--shadow-sm);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* ── LIST ITEMS ── */
+.list-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 16px;border-bottom:1px solid var(--gray-100);
+  transition:background .15s;cursor:pointer;
+}
+.list-item:hover{background:var(--pink-50);}
+.list-item:last-child{border-bottom:none;}
+.list-icon{width:34px;height:34px;border-radius:9px;background:var(--pink-50);border:1px solid var(--pink-100);display:grid;place-items:center;flex-shrink:0;}
+.list-icon svg{stroke:var(--pink-500);width:16px;height:16px;}
+.list-icon.gray{background:var(--gray-100);border-color:var(--gray-200);}
+.list-icon.gray svg{stroke:var(--gray-600);}
+.list-icon.green{background:var(--green-lt);border-color:var(--green-md);}
+.list-icon.green svg{stroke:var(--green);}
+.list-icon.amber{background:var(--amber-lt);border-color:var(--amber-md);}
+.list-icon.amber svg{stroke:var(--amber);}
+.list-body{flex:1;}
+.list-title{font-size:12px;font-weight:700;color:var(--gray-800);}
+.list-sub{font-size:11px;color:var(--gray-400);margin-top:2px;}
+.list-meta{margin-left:auto;text-align:right;flex-shrink:0;}
+
+/* ── ALERT ── */
+.alert-item{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--pink-50);border:1px solid var(--pink-200);border-radius:10px;
+  padding:12px 14px;margin-bottom:10px;
+}
+.alert-item.amber{background:var(--amber-lt);border-color:var(--amber-md);}
+.alert-item.gray{background:var(--gray-50);border-color:var(--gray-200);}
+.alert-item.green{background:var(--green-lt);border-color:var(--green-md);}
+.alert-icon{flex-shrink:0;margin-top:1px;}
+.alert-icon svg{stroke:var(--pink-600);width:16px;height:16px;}
+.alert-item.amber .alert-icon svg{stroke:var(--amber);}
+.alert-item.gray .alert-icon svg{stroke:var(--gray-600);}
+.alert-item.green .alert-icon svg{stroke:var(--green);}
+.alert-title{font-size:12px;font-weight:700;color:var(--gray-800);}
+.alert-sub{font-size:11px;color:var(--gray-500);margin-top:2px;}
+
+/* ── TOAST ── */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--gray-900);color:var(--white);padding:12px 18px;border-radius:10px;font-size:12px;font-weight:600;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;animation:slideIn .3s ease;max-width:300px;}
+.toast.success{background:#065F46;}
+.toast.error{background:var(--pink-700);}
+@keyframes slideIn{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:none;place-items:center;backdrop-filter:blur(3px);}
+.modal-overlay.open{display:grid;}
+.modal{background:var(--white);border-radius:16px;width:580px;max-width:95vw;max-height:88vh;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);}
+.modal-header{padding:20px 22px 16px;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-size:15px;font-weight:800;color:var(--gray-900);}
+.modal-close{width:30px;height:30px;border:none;background:var(--gray-100);border-radius:7px;cursor:pointer;display:grid;place-items:center;font-size:16px;color:var(--gray-500);}
+.modal-body{padding:20px 22px;overflow-y:auto;flex:1;}
+.modal-footer{padding:14px 22px 20px;border-top:1px solid var(--gray-100);display:flex;justify-content:flex-end;gap:8px;}
+
+/* ── SIDEBAR STRIPE ── */
+.sidebar-stripe{height:3px;background:linear-gradient(90deg,var(--pink-500) 50%,var(--gray-600) 50%);flex-shrink:0;}
+
+/* ── ROLE CARD ── */
+.role-card{
+  background:var(--white);border:1px solid var(--gray-200);border-radius:14px;
+  box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow .2s,transform .2s;
+}
+.role-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.role-card-header{padding:16px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--gray-100);}
+.role-card-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;}
+.role-card-icon svg{width:20px;height:20px;}
+.role-card-title{font-size:14px;font-weight:800;color:var(--gray-900);}
+.role-card-tag{font-size:10px;font-weight:600;color:var(--gray-400);margin-top:2px;text-transform:uppercase;letter-spacing:.07em;}
+.role-card-body{padding:16px 20px;}
+.role-card-desc{font-size:12px;color:var(--gray-600);line-height:1.7;margin-bottom:14px;}
+.role-task-list{display:flex;flex-direction:column;gap:8px;}
+.role-task{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--gray-700);}
+.role-task-dot{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+.role-card-footer{padding:12px 20px;background:var(--gray-50);border-top:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;}
+.role-stat{text-align:center;}
+.role-stat-val{font-size:18px;font-weight:900;color:var(--gray-900);}
+.role-stat-label{font-size:9px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-top:1px;}
+
+/* ── PRIORITY ── */
+.priority-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;}
+.priority-high{background:var(--pink-500);}
+.priority-med{background:var(--amber);}
+.priority-low{background:var(--green);}
+
+/* ── EDITABLE AREA ── */
+.editable-area{
+  background:var(--gray-50);border:2px dashed var(--pink-300);border-radius:10px;
+  padding:16px 18px;min-height:80px;position:relative;
+  transition:border-color .2s,background .2s;
+}
+.editable-area:hover{border-color:var(--pink-500);background:var(--pink-50);}
+.editable-area-label{
+  position:absolute;top:-10px;left:14px;
+  background:var(--white);padding:0 8px;
+  font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--pink-500);border:1px solid var(--pink-200);border-radius:4px;
+}
+.editable-area-hint{font-size:11px;color:var(--gray-400);font-style:italic;margin-bottom:10px;}
+.entry-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.entry-item{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--white);border:1px solid var(--gray-200);border-radius:8px;
+  padding:10px 13px;
+}
+.entry-item-dot{width:8px;height:8px;border-radius:50%;background:var(--pink-500);margin-top:5px;flex-shrink:0;}
+.entry-item-text{font-size:12px;color:var(--gray-700);flex:1;}
+.entry-item-date{font-size:10px;color:var(--gray-400);margin-left:auto;flex-shrink:0;}
+.entry-item-del{
+  background:none;border:none;cursor:pointer;color:var(--gray-300);
+  font-size:14px;padding:0 2px;transition:color .15s;
+}
+.entry-item-del:hover{color:var(--pink-500);}
+
+/* ── Responsive ── */
+@media(max-width:900px){
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .two-col,.three-col{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:640px){
+  .sidebar{display:none;}
+  .topbar{padding:0 14px;}
+  .brand-sub,.clock-display,.credit-badge{display:none;}
+  .kpi-row{grid-template-columns:1fr 1fr;gap:10px;}
+  .page-body{padding:14px 12px;}
+  .page-header{flex-wrap:wrap;gap:8px;padding:12px 14px;}
+  .form-grid,.form-grid-2{grid-template-columns:1fr;}
+  .modal{width:100%;max-width:100%;border-radius:16px 16px 0 0;margin:auto 0 0;}
+  .modal-overlay{align-items:flex-end;}
+  .toast-container{right:12px;left:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo">CHITE</div>
+    <div class="brand-text">
+      <div class="brand-name">Chite <span>International Trading Co., Ltd</span></div>
+      <div class="brand-sub">Sales &amp; Client Management System · www.chite.com.tw</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="live-badge"><span class="pulse"></span>Live</div>
+    <div class="user-chip">
+      <div class="avatar">CT</div>
+      <span class="user-name">Sales Team</span>
+    </div>
+    <div class="clock-display" id="clock">--:--</div>
+    <div class="credit-badge">Fasteners &amp; Screws Export Specialist</div>
+  </div>
+</header>
+
+<div class="app-wrap">
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-stripe"></div>
+  <div class="nav-section-label">Overview</div>
+  <div class="nav-item active" onclick="showPage('dashboard')">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    Dashboard
+  </div>
+
+  <div class="nav-divider"></div>
+  <div class="nav-section-label">Core Responsibilities</div>
+
+  <div class="nav-item" onclick="showPage('page-price-negotiation')">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>
+    Price Negotiation
+    <span class="nav-count" id="nc-price">0</span>
+  </div>
+
+  <div class="nav-item" onclick="showPage('page-quotations')">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    Quotations &amp; Orders
+    <span class="nav-count" id="nc-quote">0</span>
+  </div>
+
+  <div class="nav-item" onclick="showPage('page-production')">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+    Production &amp; Shipment
+    <span class="nav-count" id="nc-prod">0</span>
+  </div>
+
+  <div class="nav-item" onclick="showPage('page-shipping')">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    Shipping &amp; Documents
+    <span class="nav-count" id="nc-ship">0</span>
+  </div>
+
+  <div class="nav-item" onclick="showPage('page-overseas')">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+    Overseas &amp; Exhibitions
+    <span class="nav-count" id="nc-overseas">0</span>
+  </div>
+
+  <div class="nav-item" onclick="showPage('page-complaints')">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Customer Complaints
+    <span class="nav-count" id="nc-complaint">0</span>
+  </div>
+
+  <div class="nav-divider"></div>
+  <div class="nav-section-label">Company</div>
+  <div class="nav-item" onclick="showPage('page-about')">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    About Chite / Shangyu
+  </div>
+
+  <div class="sidebar-footer">Chite International Trading Co., Ltd · chite.com.tw</div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- ═══════════════════ DASHBOARD ═══════════════════ -->
+<div class="page active" id="page-dashboard">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Dashboard</div>
+      <div class="page-sub">Chite International Trading Co., Ltd — Sales &amp; International Trade Overview</div>
+    </div>
+    <div class="header-actions">
+      <span class="badge badge-gray" style="font-size:11px;padding:5px 12px;" id="dash-date"></span>
+      <button class="btn-primary" onclick="showPage('page-quotations')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Quotation
+      </button>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="kpi-row">
+      <div class="kpi-card pink">
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div class="kpi-label">Open Quotations</div>
+        <div class="kpi-value" id="kpi-quotes">0</div>
+        <div class="kpi-delta">Pending client responses</div>
+      </div>
+      <div class="kpi-card gray">
+        <div class="kpi-icon gray"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+        <div class="kpi-label">Active Orders</div>
+        <div class="kpi-value" id="kpi-orders">0</div>
+        <div class="kpi-delta">In production / transit</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div class="kpi-label">Shipments</div>
+        <div class="kpi-value" id="kpi-shipments">0</div>
+        <div class="kpi-delta">Dispatched this month</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div class="kpi-label">Open Complaints</div>
+        <div class="kpi-value" id="kpi-complaints">0</div>
+        <div class="kpi-delta neg">Requiring attention</div>
+      </div>
+    </div>
+
+    <!-- Role Overview Cards -->
+    <div style="margin-bottom:18px;">
+      <div style="font-size:13px;font-weight:700;color:var(--gray-800);margin-bottom:12px;">Core Responsibility Areas</div>
+      <div class="two-col" style="gap:14px;">
+        <div class="role-card" onclick="showPage('page-quotations')" style="cursor:pointer;">
+          <div class="role-card-header">
+            <div class="role-card-icon" style="background:var(--pink-50);border:1px solid var(--pink-100);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--pink-600)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+            </div>
+            <div>
+              <div class="role-card-title">Quotations &amp; Orders</div>
+              <div class="role-card-tag">Area 3 — Client Pricing</div>
+            </div>
+            <span class="badge badge-pink" style="margin-left:auto;">Primary</span>
+          </div>
+          <div class="role-card-body">
+            <div class="role-card-desc">Provide quotations to clients, confirm orders, and manage the full order lifecycle from inquiry to confirmation.</div>
+            <div class="role-task-list">
+              <div class="role-task"><div class="role-task-dot" style="background:var(--pink-500);"></div>Issue product quotations to overseas clients</div>
+              <div class="role-task"><div class="role-task-dot" style="background:var(--pink-400);"></div>Confirm and process client orders</div>
+              <div class="role-task"><div class="role-task-dot" style="background:var(--pink-300);"></div>Track order status and client acknowledgements</div>
+            </div>
+          </div>
+          <div class="role-card-footer">
+            <div class="role-stat"><div class="role-stat-val" id="rc-quotes">0</div><div class="role-stat-label">Quotes</div></div>
+            <div class="role-stat"><div class="role-stat-val" id="rc-orders">0</div><div class="role-stat-label">Orders</div></div>
+            <div class="role-stat"><div class="role-stat-val" id="rc-confirmed">0</div><div class="role-stat-label">Confirmed</div></div>
+          </div>
+        </div>
+        <div class="role-card" onclick="showPage('page-shipping')" style="cursor:pointer;">
+          <div class="role-card-header">
+            <div class="role-card-icon" style="background:var(--gray-100);border:1px solid var(--gray-200);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--gray-600)" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <div>
+              <div class="role-card-title">Shipping &amp; Documents</div>
+              <div class="role-card-tag">Area 5 — Logistics</div>
+            </div>
+            <span class="badge badge-gray" style="margin-left:auto;">Logistics</span>
+          </div>
+          <div class="role-card-body">
+            <div class="role-card-desc">Determine shipment methods and prepare bills of lading, delivery notes, customs documents, and all export paperwork.</div>
+            <div class="role-task-list">
+              <div class="role-task"><div class="role-task-dot" style="background:var(--gray-600);"></div>Select shipment method (sea/air/courier)</div>
+              <div class="role-task"><div class="role-task-dot" style="background:var(--gray-500);"></div>Prepare bills of lading and delivery notes</div>
+              <div class="role-task"><div class="role-task-dot" style="background:var(--gray-400);"></div>Handle customs clearance documentation</div>
+            </div>
+          </div>
+          <div class="role-card-footer">
+            <div class="role-stat"><div class="role-stat-val" id="rc-shipments">0</div><div class="role-stat-label">Shipments</div></div>
+            <div class="role-stat"><div class="role-stat-val" id="rc-docs">0</div><div class="role-stat-label">Documents</div></div>
+            <div class="role-stat"><div class="role-stat-val" id="rc-customs">0</div><div class="role-stat-label">Customs</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="section-card">
+        <div class="section-card-header"><div class="section-card-title">Quick Actions</div><div class="section-card-sub">Jump to key tasks</div></div>
+        <div class="section-card-body" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="showPage('page-quotations');openModal('modal-add-quote')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Quotation
+          </button>
+          <button class="btn-dark" onclick="showPage('page-price-negotiation');openModal('modal-add-negotiation')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Log Negotiation
+          </button>
+          <button class="btn-secondary" onclick="showPage('page-production');openModal('modal-add-order')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Track Order
+          </button>
+          <button class="btn-secondary" onclick="showPage('page-overseas');openModal('modal-add-trip')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Schedule Trip
+          </button>
+          <button class="btn-secondary" onclick="showPage('page-complaints');openModal('modal-add-complaint')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Log Complaint
+          </button>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="section-card-header"><div class="section-card-title">Recent Activity</div><div class="section-card-sub">Latest actions across all modules</div></div>
+        <div id="dash-activity">
+          <div class="list-item">
+            <div class="list-icon gray"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
+            <div class="list-body">
+              <div class="list-title">System Ready</div>
+              <div class="list-sub">Chite International Trading Sales System initialized</div>
+            </div>
+            <div class="list-meta"><span class="badge badge-green">Live</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PRICE NEGOTIATION (Area 2) ═══════════════════ -->
+<div class="page" id="page-price-negotiation">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Price Negotiation with Manufacturers</div>
+      <div class="page-sub">Area 2 — Negotiate pricing with suppliers for screws, nuts, and fasteners</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-primary" onclick="openModal('modal-add-negotiation')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Log Negotiation
+      </button>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="section-card">
+      <div class="section-card-header">
+        <div><div class="section-card-title">Negotiation Records</div><div class="section-card-sub">Track manufacturer pricing discussions</div></div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr>
+            <th>Ref #</th><th>Manufacturer</th><th>Product / SKU</th>
+            <th>Target Price</th><th>Agreed Price</th><th>Date</th><th>Status</th>
+          </tr></thead>
+          <tbody id="negotiation-tbody">
+            <tr><td colspan="7" style="text-align:center;color:var(--gray-400);padding:30px;">No negotiations logged yet. Click "Log Negotiation" to begin.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="editable-area" style="margin-top:4px;">
+      <div class="editable-area-label">Add Notes</div>
+      <div class="editable-area-hint">Use this area to add free-form notes, observations, or follow-up actions from manufacturer negotiations.</div>
+      <ul class="entry-list" id="negotiation-notes-list"></ul>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <input class="form-input" id="negotiation-note-input" placeholder="Type a note and press Add…" style="flex:1;">
+        <button class="btn-primary" onclick="addNote('negotiation-notes-list','negotiation-note-input','nc-price')">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ QUOTATIONS & ORDERS (Area 3) ═══════════════════ -->
+<div class="page" id="page-quotations">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Quotations &amp; Order Confirmation</div>
+      <div class="page-sub">Area 3 — Provide quotations to clients and confirm orders</div>
+    </div>
+    <div class="header-actions">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'qt','quotes')">Quotations</button>
+        <button class="tab-btn" onclick="switchTab(this,'qt','orders')">Confirmed Orders</button>
+      </div>
+      <button class="btn-primary" onclick="openModal('modal-add-quote')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Quotation
+      </button>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="tab-content active" id="qt-quotes">
+      <div class="section-card">
+        <div class="section-card-header"><div class="section-card-title">Quotation Log</div></div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr>
+              <th>Quote #</th><th>Client</th><th>Country</th><th>Product / Items</th>
+              <th>Unit Price</th><th>Qty</th><th>Date Issued</th><th>Status</th>
+            </tr></thead>
+            <tbody id="quote-tbody">
+              <tr><td colspan="8" style="text-align:center;color:var(--gray-400);padding:30px;">No quotations yet. Click "New Quotation" to begin.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="editable-area">
+        <div class="editable-area-label">Quotation Notes &amp; Follow-ups</div>
+        <div class="editable-area-hint">Add follow-up actions, client feedback, or special pricing notes here.</div>
+        <ul class="entry-list" id="quote-notes-list"></ul>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <input class="form-input" id="quote-note-input" placeholder="Type a note and press Add…" style="flex:1;">
+          <button class="btn-primary" onclick="addNote('quote-notes-list','quote-note-input','nc-quote')">Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content" id="qt-orders">
+      <div class="section-card">
+        <div class="section-card-header"><div class="section-card-title">Confirmed Orders</div></div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr>
+              <th>Order #</th><th>Client</th><th>Country</th><th>Product</th>
+              <th>Value (USD)</th><th>Order Date</th><th>Status</th>
+            </tr></thead>
+            <tbody id="confirmed-orders-tbody">
+              <tr><td colspan="7" style="text-align:center;color:var(--gray-400);padding:30px;">No confirmed orders yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PRODUCTION & SHIPMENT (Area 4) ═══════════════════ -->
+<div class="page" id="page-production">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Order Production &amp; Shipment Expediting</div>
+      <div class="page-sub">Area 4 — Arrange production, expedite shipment, finalize order details, and handle customs clearance</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-primary" onclick="openModal('modal-add-order')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Track Order
+      </button>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="section-card">
+      <div class="section-card-header"><div class="section-card-title">Production &amp; Shipment Tracker</div></div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr>
+            <th>Order #</th><th>Client</th><th>Product</th><th>Qty</th>
+            <th>Manufacturer</th><th>Production Start</th><th>ETA Ship</th><th>Status</th>
+          </tr></thead>
+          <tbody id="production-tbody">
+            <tr><td colspan="8" style="text-align:center;color:var(--gray-400);padding:30px;">No orders tracked yet. Click "Track Order" to begin.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Editable: Order Details Finalization -->
+    <div class="editable-area" style="margin-bottom:18px;">
+      <div class="editable-area-label">Order Detail Notes (Finalization)</div>
+      <div class="editable-area-hint">Record any details to be finalized per client order — specs, packaging, labelling, or special requirements.</div>
+      <ul class="entry-list" id="order-detail-list"></ul>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <input class="form-input" id="order-detail-input" placeholder="e.g. Client requires zinc-plated finish, bags of 100 pcs…" style="flex:1;">
+        <button class="btn-primary" onclick="addNote('order-detail-list','order-detail-input','nc-prod')">Add</button>
+      </div>
+    </div>
+
+    <!-- Editable: Customs Clearance -->
+    <div class="editable-area">
+      <div class="editable-area-label">Customs Clearance Documents</div>
+      <div class="editable-area-hint">Log customs documents issued, received, or pending — commercial invoice, packing list, certificate of origin, etc.</div>
+      <ul class="entry-list" id="customs-list"></ul>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <input class="form-input" id="customs-input" placeholder="e.g. CO issued for shipment SH-0042 via Taiwan Trade Center…" style="flex:1;">
+        <button class="btn-primary" onclick="addNote('customs-list','customs-input')">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SHIPPING & DOCUMENTS (Area 5) ═══════════════════ -->
+<div class="page" id="page-shipping">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Shipping Method &amp; Documentation</div>
+      <div class="page-sub">Area 5 — Select shipment method and prepare bills of lading, delivery notes &amp; related documents</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-primary" onclick="openModal('modal-add-shipment')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Shipment
+      </button>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="section-card">
+      <div class="section-card-header"><div class="section-card-title">Shipment Records</div></div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr>
+            <th>Ship #</th><th>Order Ref</th><th>Client</th><th>Method</th>
+            <th>B/L No.</th><th>Dispatch Date</th><th>Delivery Note</th><th>Status</th>
+          </tr></thead>
+          <tbody id="shipping-tbody">
+            <tr><td colspan="8" style="text-align:center;color:var(--gray-400);padding:30px;">No shipments yet. Click "New Shipment" to begin.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Editable: Bills of Lading / Delivery Notes -->
+    <div class="editable-area" style="margin-bottom:18px;">
+      <div class="editable-area-label">Bills of Lading &amp; Delivery Notes</div>
+      <div class="editable-area-hint">Log issued bills of lading (B/L), delivery notes, or other shipment documents here for tracking.</div>
+      <ul class="entry-list" id="bol-list"></ul>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <input class="form-input" id="bol-input" placeholder="e.g. B/L No. EVERGREEN-20240612 issued for Order #CT-0023…" style="flex:1;">
+        <button class="btn-primary" onclick="addNote('bol-list','bol-input','nc-ship')">Add</button>
+      </div>
+    </div>
+
+    <!-- Editable: Other Relevant Documents -->
+    <div class="editable-area">
+      <div class="editable-area-label">Other Relevant Documents</div>
+      <div class="editable-area-hint">Insurance certificates, fumigation certificates, inspection reports, or any additional export documents.</div>
+      <ul class="entry-list" id="other-docs-list"></ul>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <input class="form-input" id="other-docs-input" placeholder="e.g. Phytosanitary certificate for pallet shipment to Australia…" style="flex:1;">
+        <button class="btn-primary" onclick="addNote('other-docs-list','other-docs-input')">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ OVERSEAS & EXHIBITIONS (Area 6) ═══════════════════ -->
+<div class="page" id="page-overseas">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Overseas Visits &amp; Exhibitions</div>
+      <div class="page-sub">Area 6 — Attend exhibitions and visit clients overseas</div>
+    </div>
+    <div class="header-actions">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'ov','trips')">Client Visits</button>
+        <button class="tab-btn" onclick="switchTab(this,'ov','exhibitions')">Exhibitions</button>
+      </div>
+      <button class="btn-primary" onclick="openModal('modal-add-trip')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Schedule Trip
+      </button>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="tab-content active" id="ov-trips">
+      <div class="section-card">
+        <div class="section-card-header"><div class="section-card-title">Client Visit Schedule</div></div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr>
+              <th>Trip #</th><th>Destination</th><th>Country</th><th>Client(s)</th>
+              <th>Purpose</th><th>Departure</th><th>Return</th><th>Status</th>
+            </tr></thead>
+            <tbody id="trips-tbody">
+              <tr><td colspan="8" style="text-align:center;color:var(--gray-400);padding:30px;">No trips scheduled. Click "Schedule Trip" to plan one.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content" id="ov-exhibitions">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div><div class="section-card-title">Exhibitions &amp; Trade Fairs</div></div>
+          <button class="btn-secondary" onclick="openModal('modal-add-exhibition')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Exhibition
+          </button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr>
+              <th>Exhibition Name</th><th>Location</th><th>Country</th>
+              <th>Date</th><th>Booth</th><th>Products Shown</th><th>Status</th>
+            </tr></thead>
+            <tbody id="exhibition-tbody">
+              <tr><td colspan="7" style="text-align:center;color:var(--gray-400);padding:30px;">No exhibitions added yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CUSTOMER COMPLAINTS (Area 7) ═══════════════════ -->
+<div class="page" id="page-complaints">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Customer Complaints</div>
+      <div class="page-sub">Area 7 — Handle and resolve customer complaints</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-primary" onclick="openModal('modal-add-complaint')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Log Complaint
+      </button>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="section-card">
+      <div class="section-card-header"><div class="section-card-title">Complaint Tracker</div></div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr>
+            <th>Case #</th><th>Client</th><th>Country</th><th>Product</th>
+            <th>Issue Type</th><th>Date Received</th><th>Priority</th><th>Status</th>
+          </tr></thead>
+          <tbody id="complaint-tbody">
+            <tr><td colspan="8" style="text-align:center;color:var(--gray-400);padding:30px;">No complaints logged. Click "Log Complaint" to begin.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Editable: Resolution & Follow-up Notes -->
+    <div class="editable-area" style="margin-top:4px;">
+      <div class="editable-area-label">Resolution &amp; Follow-up Actions</div>
+      <div class="editable-area-hint">Document how each complaint was resolved, actions taken with the manufacturer, or compensation offered to the client.</div>
+      <ul class="entry-list" id="complaint-notes-list"></ul>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <input class="form-input" id="complaint-note-input" placeholder="e.g. Replaced 500 pcs defective M6 screws, credited USD 120 to client…" style="flex:1;">
+        <button class="btn-primary" onclick="addNote('complaint-notes-list','complaint-note-input','nc-complaint')">Add Note</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ ABOUT (Company Info) ═══════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <div>
+      <div class="page-title">About Chite &amp; Shangyu Group</div>
+      <div class="page-sub">Company profile, production bases, and strategic alliances</div>
+    </div>
+    <div class="header-actions">
+      <a href="http://www.chite.com.tw" target="_blank" class="btn-primary" style="text-decoration:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Visit chite.com.tw
+      </a>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="two-col" style="margin-bottom:18px;">
+      <div class="section-card">
+        <div class="section-card-header"><div class="section-card-title">Company Overview</div></div>
+        <div class="section-card-body">
+          <div class="alert-item green" style="margin-bottom:12px;">
+            <div class="alert-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <div><div class="alert-title">Professional Export Trading</div><div class="alert-sub">Screws, nuts, bolts, and related fasteners — nearly 1,000 main product items</div></div>
+          </div>
+          <p style="font-size:12px;color:var(--gray-600);line-height:1.8;margin-bottom:12px;">Chite International Trading Co., Ltd is a professional trading company specialising in the export of screws, nuts, and related fasteners. We offer a wide variety of products with nearly a thousand main items.</p>
+          <p style="font-size:12px;color:var(--gray-600);line-height:1.8;">Visit our website for the full product catalogue: <a href="http://www.chite.com.tw" target="_blank" style="color:var(--pink-600);font-weight:600;">www.chite.com.tw</a></p>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="section-card-header"><div class="section-card-title">Career Path</div></div>
+        <div class="section-card-body">
+          <div class="list-item" style="padding:10px 0;">
+            <div class="list-icon" style="background:var(--pink-50);border:1px solid var(--pink-100);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--pink-600)" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div class="list-body">
+              <div class="list-title">Step 1 — Sales Assistant</div>
+              <div class="list-sub">Initial position upon joining; learning all operational processes</div>
+            </div>
+          </div>
+          <div class="list-item" style="padding:10px 0;">
+            <div class="list-icon" style="background:var(--gray-100);border:1px solid var(--gray-200);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gray-600)" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <div class="list-body">
+              <div class="list-title">Step 2 — Professional Training</div>
+              <div class="list-sub">In-depth training on products, trade processes, and international clients</div>
+            </div>
+          </div>
+          <div class="list-item" style="padding:10px 0;border-bottom:none;">
+            <div class="list-icon" style="background:var(--green-lt);border:1px solid var(--green-md);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+            <div class="list-body">
+              <div class="list-title">Step 3 — International Trade Sales</div>
+              <div class="list-sub">Promoted to manage overseas clients and full sales cycle</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-header"><div class="section-card-title">Shangyu Group — Production Bases &amp; Alliances</div></div>
+      <div class="section-card-body">
+        <div class="three-col">
+          <div class="alert-item gray">
+            <div class="alert-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+            <div><div class="alert-title">Domestic Production</div><div class="alert-sub">Manufacturing facilities within Taiwan; supporting core fastener product lines</div></div>
+          </div>
+          <div class="alert-item gray">
+            <div class="alert-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+            <div><div class="alert-title">International Investment</div><div class="alert-sub">Overseas investments across strategic manufacturing regions and export markets</div></div>
+          </div>
+          <div class="alert-item gray">
+            <div class="alert-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <div><div class="alert-title">Strategic Alliances</div><div class="alert-sub">Partnerships with leading manufacturers and distributors to expand product range and capacity</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- ═══════════════════ MODALS ═══════════════════ -->
+
+<!-- ADD NEGOTIATION -->
+<div class="modal-overlay" id="modal-add-negotiation">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Log Price Negotiation</div>
+      <button class="modal-close" onclick="closeModal('modal-add-negotiation')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Manufacturer</label><input class="form-input" id="neg-manufacturer" placeholder="e.g. Sunrise Fasteners Ltd"></div>
+        <div class="form-group"><label class="form-label">Product / SKU</label><input class="form-input" id="neg-product" placeholder="e.g. M6×20 Hex Bolt DIN931"></div>
+        <div class="form-group"><label class="form-label">Target Price (USD)</label><input class="form-input" id="neg-target" placeholder="e.g. 0.045"></div>
+        <div class="form-group"><label class="form-label">Agreed Price (USD)</label><input class="form-input" id="neg-agreed" placeholder="e.g. 0.048"></div>
+        <div class="form-group"><label class="form-label">Date</label><input class="form-input" id="neg-date" type="date"></div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="neg-status">
+            <option>In Discussion</option><option>Agreed</option><option>Declined</option><option>Pending</option>
+          </select>
+        </div>
+        <div class="form-group full"><label class="form-label">Notes</label><textarea class="form-textarea" id="neg-notes" placeholder="Key points from the negotiation…"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-add-negotiation')">Cancel</button>
+      <button class="btn-primary" onclick="saveNegotiation()">Save Negotiation</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD QUOTATION -->
+<div class="modal-overlay" id="modal-add-quote">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">New Quotation</div>
+      <button class="modal-close" onclick="closeModal('modal-add-quote')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Client Name</label><input class="form-input" id="qt-client" placeholder="e.g. Acme Supplies GmbH"></div>
+        <div class="form-group"><label class="form-label">Country</label><input class="form-input" id="qt-country" placeholder="e.g. Germany"></div>
+        <div class="form-group"><label class="form-label">Product / Items</label><input class="form-input" id="qt-product" placeholder="e.g. M8 Hex Nut DIN934"></div>
+        <div class="form-group"><label class="form-label">Unit Price (USD)</label><input class="form-input" id="qt-price" placeholder="e.g. 0.065"></div>
+        <div class="form-group"><label class="form-label">Quantity</label><input class="form-input" id="qt-qty" placeholder="e.g. 50,000 pcs"></div>
+        <div class="form-group"><label class="form-label">Valid Until</label><input class="form-input" id="qt-valid" type="date"></div>
+        <div class="form-group full"><label class="form-label">Remarks</label><textarea class="form-textarea" id="qt-remarks" placeholder="Payment terms, delivery terms, special requirements…"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-add-quote')">Cancel</button>
+      <button class="btn-primary" onclick="saveQuote()">Issue Quotation</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD ORDER (Production) -->
+<div class="modal-overlay" id="modal-add-order">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Track Production Order</div>
+      <button class="modal-close" onclick="closeModal('modal-add-order')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Client</label><input class="form-input" id="ord-client" placeholder="Client name"></div>
+        <div class="form-group"><label class="form-label">Product</label><input class="form-input" id="ord-product" placeholder="e.g. M10×50 Carriage Bolt"></div>
+        <div class="form-group"><label class="form-label">Quantity</label><input class="form-input" id="ord-qty" placeholder="e.g. 20,000 pcs"></div>
+        <div class="form-group"><label class="form-label">Manufacturer</label><input class="form-input" id="ord-manufacturer" placeholder="Supplier name"></div>
+        <div class="form-group"><label class="form-label">Production Start</label><input class="form-input" id="ord-start" type="date"></div>
+        <div class="form-group"><label class="form-label">ETA Shipment</label><input class="form-input" id="ord-eta" type="date"></div>
+        <div class="form-group full">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="ord-status">
+            <option>In Production</option><option>Quality Check</option><option>Ready to Ship</option><option>Shipped</option><option>Delivered</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-add-order')">Cancel</button>
+      <button class="btn-primary" onclick="saveOrder()">Save Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD SHIPMENT -->
+<div class="modal-overlay" id="modal-add-shipment">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">New Shipment</div>
+      <button class="modal-close" onclick="closeModal('modal-add-shipment')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Order Reference</label><input class="form-input" id="sh-order" placeholder="e.g. CT-0012"></div>
+        <div class="form-group"><label class="form-label">Client</label><input class="form-input" id="sh-client" placeholder="Client name"></div>
+        <div class="form-group">
+          <label class="form-label">Shipment Method</label>
+          <select class="form-select" id="sh-method">
+            <option>Sea Freight (FCL)</option><option>Sea Freight (LCL)</option><option>Air Freight</option><option>Express Courier</option><option>Land Freight</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">B/L Number</label><input class="form-input" id="sh-bl" placeholder="e.g. EVGG12345678"></div>
+        <div class="form-group"><label class="form-label">Dispatch Date</label><input class="form-input" id="sh-date" type="date"></div>
+        <div class="form-group"><label class="form-label">Delivery Note No.</label><input class="form-input" id="sh-dn" placeholder="e.g. DN-2024-0088"></div>
+        <div class="form-group full">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="sh-status">
+            <option>Preparing</option><option>Dispatched</option><option>In Transit</option><option>Arrived</option><option>Delivered</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-add-shipment')">Cancel</button>
+      <button class="btn-primary" onclick="saveShipment()">Save Shipment</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE TRIP -->
+<div class="modal-overlay" id="modal-add-trip">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Schedule Overseas Trip</div>
+      <button class="modal-close" onclick="closeModal('modal-add-trip')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Destination City</label><input class="form-input" id="tr-city" placeholder="e.g. Frankfurt"></div>
+        <div class="form-group"><label class="form-label">Country</label><input class="form-input" id="tr-country" placeholder="e.g. Germany"></div>
+        <div class="form-group"><label class="form-label">Clients to Visit</label><input class="form-input" id="tr-clients" placeholder="e.g. Acme GmbH, Müller GmbH"></div>
+        <div class="form-group"><label class="form-label">Purpose</label><input class="form-input" id="tr-purpose" placeholder="e.g. Annual client visit"></div>
+        <div class="form-group"><label class="form-label">Departure</label><input class="form-input" id="tr-departure" type="date"></div>
+        <div class="form-group"><label class="form-label">Return</label><input class="form-input" id="tr-return" type="date"></div>
+        <div class="form-group full"><label class="form-label">Notes</label><textarea class="form-textarea" id="tr-notes" placeholder="Agenda, objectives, accommodation…"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-add-trip')">Cancel</button>
+      <button class="btn-primary" onclick="saveTrip()">Schedule Trip</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD EXHIBITION -->
+<div class="modal-overlay" id="modal-add-exhibition">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Exhibition</div>
+      <button class="modal-close" onclick="closeModal('modal-add-exhibition')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group full"><label class="form-label">Exhibition Name</label><input class="form-input" id="ex-name" placeholder="e.g. Fastener Fair Global 2025"></div>
+        <div class="form-group"><label class="form-label">Location / City</label><input class="form-input" id="ex-location" placeholder="e.g. Stuttgart"></div>
+        <div class="form-group"><label class="form-label">Country</label><input class="form-input" id="ex-country" placeholder="e.g. Germany"></div>
+        <div class="form-group"><label class="form-label">Date</label><input class="form-input" id="ex-date" type="date"></div>
+        <div class="form-group"><label class="form-label">Booth Number</label><input class="form-input" id="ex-booth" placeholder="e.g. Hall 3 / Stand B24"></div>
+        <div class="form-group full"><label class="form-label">Products to Showcase</label><textarea class="form-textarea" id="ex-products" placeholder="List key fastener products to display…"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-add-exhibition')">Cancel</button>
+      <button class="btn-primary" onclick="saveExhibition()">Save Exhibition</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD COMPLAINT -->
+<div class="modal-overlay" id="modal-add-complaint">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Log Customer Complaint</div>
+      <button class="modal-close" onclick="closeModal('modal-add-complaint')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Client</label><input class="form-input" id="cp-client" placeholder="Client name"></div>
+        <div class="form-group"><label class="form-label">Country</label><input class="form-input" id="cp-country" placeholder="e.g. USA"></div>
+        <div class="form-group"><label class="form-label">Product</label><input class="form-input" id="cp-product" placeholder="e.g. M8 Hex Bolt"></div>
+        <div class="form-group">
+          <label class="form-label">Issue Type</label>
+          <select class="form-select" id="cp-issue">
+            <option>Quality Defect</option><option>Wrong Specification</option><option>Short Shipment</option><option>Delayed Delivery</option><option>Packaging Damage</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <select class="form-select" id="cp-priority">
+            <option>High</option><option>Medium</option><option>Low</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Date Received</label><input class="form-input" id="cp-date" type="date"></div>
+        <div class="form-group full"><label class="form-label">Description</label><textarea class="form-textarea" id="cp-desc" placeholder="Describe the complaint in detail…"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('modal-add-complaint')">Cancel</button>
+      <button class="btn-primary" onclick="saveComplaint()">Log Complaint</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ── STATE ──
+const state = {
+  negotiations: [], quotes: [], orders: [], shipments: [],
+  trips: [], exhibitions: [], complaints: []
+};
+let negCounter=1, qtCounter=1, ordCounter=1, shCounter=1, trCounter=1, exCounter=1, cpCounter=1;
+
+// ── CLOCK ──
+function updateClock(){const n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+setInterval(updateClock,1000);updateClock();
+document.getElementById('dash-date').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+
+// ── NAV ──
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+id)||document.getElementById(id);
+  if(pg)pg.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+id+"'")||n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'page-"+id.replace('page-','')+"'")){n.classList.add('active');}});
+}
+
+// ── TABS ──
+function switchTab(btn,group,tabId){
+  document.querySelectorAll('#page-'+group+' .tab-btn, .page.active .tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('#page-'+group+' .tab-content, .page.active .tab-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  const tc=document.getElementById(group+'-'+tabId);
+  if(tc)tc.classList.add('active');
+}
+
+// ── MODAL ──
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+// ── TOAST ──
+function showToast(msg,type=''){
+  const t=document.createElement('div');t.className='toast'+(type?' '+type:'');
+  t.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>${msg}`;
+  document.getElementById('toast-container').appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+
+function today(){return new Date().toISOString().split('T')[0];}
+function val(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+
+// ── STATUS BADGE ──
+function statusBadge(s){
+  const map={'Agreed':'badge-green','In Discussion':'badge-amber','Declined':'badge-pink','Pending':'badge-gray',
+    'Confirmed':'badge-green','Pending Confirmation':'badge-amber','Draft':'badge-gray',
+    'In Production':'badge-amber','Ready to Ship':'badge-green','Shipped':'badge-dark','Delivered':'badge-green','Quality Check':'badge-amber',
+    'Dispatched':'badge-dark','In Transit':'badge-amber','Arrived':'badge-green','Preparing':'badge-gray',
+    'Open':'badge-amber','Resolved':'badge-green','Escalated':'badge-pink',
+    'Planned':'badge-gray','Completed':'badge-green'};
+  const cls=map[s]||'badge-gray';
+  return `<span class="badge ${cls}">${s}</span>`;
+}
+function priorityBadge(p){const map={'High':'badge-pink','Medium':'badge-amber','Low':'badge-gray'};return `<span class="badge ${map[p]||'badge-gray'}">${p}</span>`;}
+
+function empty(cols,msg){return `<tr><td colspan="${cols}" style="text-align:center;color:var(--gray-400);padding:30px;">${msg}</td></tr>`;}
+
+// ── UPDATE KPIS ──
+function updateKPIs(){
+  document.getElementById('kpi-quotes').textContent=state.quotes.length;
+  document.getElementById('kpi-orders').textContent=state.orders.length;
+  document.getElementById('kpi-shipments').textContent=state.shipments.length;
+  document.getElementById('kpi-complaints').textContent=state.complaints.filter(c=>c.status==='Open').length;
+  document.getElementById('rc-quotes').textContent=state.quotes.length;
+  document.getElementById('rc-orders').textContent=state.orders.length;
+  document.getElementById('rc-confirmed').textContent=state.orders.filter(o=>o.status==='Delivered').length;
+  document.getElementById('rc-shipments').textContent=state.shipments.length;
+  document.getElementById('rc-docs').textContent=state.shipments.filter(s=>s.bl).length;
+  document.getElementById('rc-customs').textContent=state.shipments.filter(s=>s.method.includes('Sea')||s.method.includes('Air')).length;
+  document.getElementById('nc-price').textContent=state.negotiations.length;
+  document.getElementById('nc-quote').textContent=state.quotes.length;
+  document.getElementById('nc-prod').textContent=state.orders.length;
+  document.getElementById('nc-ship').textContent=state.shipments.length;
+  document.getElementById('nc-overseas').textContent=state.trips.length+state.exhibitions.length;
+  document.getElementById('nc-complaint').textContent=state.complaints.length;
+}
+
+// ── EDITABLE NOTE AREAS ──
+function addNote(listId, inputId, counterBadgeId){
+  const input=document.getElementById(inputId);
+  const text=input?input.value.trim():'';
+  if(!text){showToast('Please enter a note','error');return;}
+  const list=document.getElementById(listId);
+  const li=document.createElement('li');
+  li.className='entry-item';
+  li.innerHTML=`<div class="entry-item-dot"></div><div class="entry-item-text">${text}</div><div class="entry-item-date">${today()}</div><button class="entry-item-del" onclick="this.closest('li').remove()">✕</button>`;
+  list.appendChild(li);
+  input.value='';
+  showToast('Note added','success');
+}
+
+// ── SAVE NEGOTIATION ──
+function saveNegotiation(){
+  const obj={id:negCounter++,manufacturer:val('neg-manufacturer'),product:val('neg-product'),target:val('neg-target'),agreed:val('neg-agreed'),date:val('neg-date')||today(),status:val('neg-status'),notes:val('neg-notes')};
+  if(!obj.manufacturer){showToast('Please enter manufacturer name','error');return;}
+  state.negotiations.push(obj);
+  document.getElementById('negotiation-tbody').innerHTML=state.negotiations.map(n=>`<tr>
+    <td><strong>NEG-${String(n.id).padStart(3,'0')}</strong></td><td>${n.manufacturer}</td><td>${n.product}</td>
+    <td>$${n.target||'—'}</td><td>$${n.agreed||'—'}</td><td>${n.date}</td><td>${statusBadge(n.status)}</td>
+  </tr>`).join('');
+  closeModal('modal-add-negotiation');showToast('Negotiation logged','success');updateKPIs();
+  ['neg-manufacturer','neg-product','neg-target','neg-agreed','neg-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+// ── SAVE QUOTE ──
+function saveQuote(){
+  const obj={id:qtCounter++,client:val('qt-client'),country:val('qt-country'),product:val('qt-product'),price:val('qt-price'),qty:val('qt-qty'),valid:val('qt-valid'),remarks:val('qt-remarks'),date:today(),status:'Pending Confirmation'};
+  if(!obj.client){showToast('Please enter client name','error');return;}
+  state.quotes.push(obj);
+  document.getElementById('quote-tbody').innerHTML=state.quotes.map(q=>`<tr>
+    <td><strong>QT-${String(q.id).padStart(4,'0')}</strong></td><td>${q.client}</td><td>${q.country}</td>
+    <td>${q.product}</td><td>$${q.price}</td><td>${q.qty}</td><td>${q.date}</td><td>${statusBadge(q.status)}</td>
+  </tr>`).join('');
+  closeModal('modal-add-quote');showToast('Quotation issued','success');updateKPIs();
+  ['qt-client','qt-country','qt-product','qt-price','qt-qty','qt-remarks'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+// ── SAVE ORDER ──
+function saveOrder(){
+  const obj={id:ordCounter++,client:val('ord-client'),product:val('ord-product'),qty:val('ord-qty'),manufacturer:val('ord-manufacturer'),start:val('ord-start'),eta:val('ord-eta'),status:val('ord-status')};
+  if(!obj.client){showToast('Please enter client name','error');return;}
+  state.orders.push(obj);
+  document.getElementById('production-tbody').innerHTML=state.orders.map(o=>`<tr>
+    <td><strong>CT-${String(o.id).padStart(4,'0')}</strong></td><td>${o.client}</td><td>${o.product}</td>
+    <td>${o.qty}</td><td>${o.manufacturer}</td><td>${o.start||'—'}</td><td>${o.eta||'—'}</td><td>${statusBadge(o.status)}</td>
+  </tr>`).join('');
+  document.getElementById('confirmed-orders-tbody').innerHTML=state.orders.map(o=>`<tr>
+    <td><strong>CT-${String(o.id).padStart(4,'0')}</strong></td><td>${o.client}</td><td>—</td>
+    <td>${o.product}</td><td>—</td><td>${o.start||'—'}</td><td>${statusBadge(o.status)}</td>
+  </tr>`).join('');
+  closeModal('modal-add-order');showToast('Order tracked','success');updateKPIs();
+  ['ord-client','ord-product','ord-qty','ord-manufacturer'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+// ── SAVE SHIPMENT ──
+function saveShipment(){
+  const obj={id:shCounter++,order:val('sh-order'),client:val('sh-client'),method:val('sh-method'),bl:val('sh-bl'),date:val('sh-date')||today(),dn:val('sh-dn'),status:val('sh-status')};
+  if(!obj.client){showToast('Please enter client name','error');return;}
+  state.shipments.push(obj);
+  document.getElementById('shipping-tbody').innerHTML=state.shipments.map(s=>`<tr>
+    <td><strong>SH-${String(s.id).padStart(4,'0')}</strong></td><td>${s.order||'—'}</td><td>${s.client}</td>
+    <td><span class="badge badge-gray">${s.method}</span></td><td>${s.bl||'—'}</td><td>${s.date}</td><td>${s.dn||'—'}</td><td>${statusBadge(s.status)}</td>
+  </tr>`).join('');
+  closeModal('modal-add-shipment');showToast('Shipment saved','success');updateKPIs();
+  ['sh-order','sh-client','sh-bl','sh-dn'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+// ── SAVE TRIP ──
+function saveTrip(){
+  const obj={id:trCounter++,city:val('tr-city'),country:val('tr-country'),clients:val('tr-clients'),purpose:val('tr-purpose'),departure:val('tr-departure'),return:val('tr-return'),notes:val('tr-notes'),status:'Planned'};
+  if(!obj.city){showToast('Please enter destination city','error');return;}
+  state.trips.push(obj);
+  document.getElementById('trips-tbody').innerHTML=state.trips.map(t=>`<tr>
+    <td><strong>TR-${String(t.id).padStart(3,'0')}</strong></td><td>${t.city}</td><td>${t.country}</td>
+    <td>${t.clients||'—'}</td><td>${t.purpose||'—'}</td><td>${t.departure||'—'}</td><td>${t.return||'—'}</td><td>${statusBadge(t.status)}</td>
+  </tr>`).join('');
+  closeModal('modal-add-trip');showToast('Trip scheduled','success');updateKPIs();
+  ['tr-city','tr-country','tr-clients','tr-purpose','tr-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+// ── SAVE EXHIBITION ──
+function saveExhibition(){
+  const obj={id:exCounter++,name:val('ex-name'),location:val('ex-location'),country:val('ex-country'),date:val('ex-date'),booth:val('ex-booth'),products:val('ex-products'),status:'Planned'};
+  if(!obj.name){showToast('Please enter exhibition name','error');return;}
+  state.exhibitions.push(obj);
+  document.getElementById('exhibition-tbody').innerHTML=state.exhibitions.map(e=>`<tr>
+    <td><strong>${e.name}</strong></td><td>${e.location}</td><td>${e.country}</td>
+    <td>${e.date||'—'}</td><td>${e.booth||'—'}</td><td>${e.products||'—'}</td><td>${statusBadge(e.status)}</td>
+  </tr>`).join('');
+  closeModal('modal-add-exhibition');showToast('Exhibition saved','success');updateKPIs();
+  ['ex-name','ex-location','ex-country','ex-booth','ex-products'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+// ── SAVE COMPLAINT ──
+function saveComplaint(){
+  const obj={id:cpCounter++,client:val('cp-client'),country:val('cp-country'),product:val('cp-product'),issue:val('cp-issue'),priority:val('cp-priority'),date:val('cp-date')||today(),desc:val('cp-desc'),status:'Open'};
+  if(!obj.client){showToast('Please enter client name','error');return;}
+  state.complaints.push(obj);
+  document.getElementById('complaint-tbody').innerHTML=state.complaints.map(c=>`<tr>
+    <td><strong>CP-${String(c.id).padStart(4,'0')}</strong></td><td>${c.client}</td><td>${c.country}</td>
+    <td>${c.product}</td><td><span class="badge badge-gray">${c.issue}</span></td><td>${c.date}</td><td>${priorityBadge(c.priority)}</td><td>${statusBadge(c.status)}</td>
+  </tr>`).join('');
+  closeModal('modal-add-complaint');showToast('Complaint logged','success');updateKPIs();
+  ['cp-client','cp-country','cp-product','cp-desc'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+// ── INIT ──
+updateKPIs();
+</script>
+</body>
+</html>
